@@ -22,424 +22,165 @@
       --green: #4ade80;
       --green-bg: rgba(74, 222, 128, 0.08);
     }
-
     * { margin: 0; padding: 0; box-sizing: border-box; }
-
     body {
       font-family: 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', -apple-system, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.7;
-      padding: 0;
+      background: var(--bg); color: var(--text); line-height: 1.7; padding: 0;
+      -webkit-text-size-adjust: 100%;
     }
 
     /* ── Hero ── */
     .hero {
       background: linear-gradient(135deg, #1e293b 0%, #0f172a 50%, #1a1a2e 100%);
       border-bottom: 1px solid var(--border);
-      padding: 3rem 1.2rem 2.5rem;
-      text-align: center;
+      padding: 3rem 1.2rem 2.5rem; text-align: center;
     }
-    .hero h1 {
-      font-size: clamp(1.2rem, 5vw, 1.8rem);
-      font-weight: 800;
-      letter-spacing: 0.02em;
-      margin-bottom: 0.5rem;
-    }
-    .hero .subtitle {
-      color: var(--text-muted);
-      font-size: clamp(0.78rem, 2.5vw, 0.95rem);
-    }
-    .hero .date {
-      display: inline-block;
-      margin-top: 1rem;
-      padding: 0.3rem 1rem;
-      background: var(--surface2);
-      border-radius: 999px;
-      font-size: 0.8rem;
-      color: var(--accent);
-    }
+    .hero h1 { font-size: clamp(1.15rem, 4.5vw, 1.8rem); font-weight: 800; letter-spacing: 0.02em; margin-bottom: 0.5rem; }
+    .hero .subtitle { color: var(--text-muted); font-size: clamp(0.78rem, 2.5vw, 0.95rem); }
+    .hero .date { display: inline-block; margin-top: 1rem; padding: 0.3rem 1rem; background: var(--surface2); border-radius: 999px; font-size: 0.8rem; color: var(--accent); }
 
     /* ── Layout ── */
-    .container {
-      max-width: 960px;
-      margin: 0 auto;
-      padding: 2rem 1rem 4rem;
-    }
+    .container { max-width: 960px; margin: 0 auto; padding: 2rem 1rem 4rem; }
+
+    /* ── TOC ── */
+    .toc { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 1.2rem 1rem; margin-bottom: 2.5rem; }
+    .toc h3 { font-size: 0.9rem; color: var(--accent); margin-bottom: 0.6rem; }
+    .toc ol { padding-left: 1.2rem; }
+    .toc li { font-size: 0.82rem; color: var(--text-muted); margin-bottom: 0.25rem; }
+    .toc a { color: var(--accent); text-decoration: none; }
+    .toc a:hover { text-decoration: underline; }
 
     /* ── Verdict Banner ── */
-    .verdict {
-      background: linear-gradient(135deg, rgba(248,113,113,0.12) 0%, rgba(251,146,60,0.08) 100%);
-      border: 1px solid rgba(248,113,113,0.3);
-      border-radius: 12px;
-      padding: 1.2rem 1rem;
-      margin-bottom: 2.5rem;
-      text-align: center;
-    }
-    .verdict .label {
-      font-size: 0.75rem;
-      text-transform: uppercase;
-      letter-spacing: 0.15em;
-      color: var(--orange);
-      margin-bottom: 0.3rem;
-    }
-    .verdict .rating {
-      font-size: clamp(1.1rem, 4vw, 1.6rem);
-      font-weight: 800;
-      color: var(--red);
-      margin-bottom: 0.5rem;
-    }
-    .verdict .rating-stars {
-      font-size: 1.4rem;
-      letter-spacing: 0.1em;
-      margin-bottom: 0.5rem;
-    }
-    .verdict p {
-      color: var(--text-muted);
-      font-size: 0.9rem;
-      max-width: 600px;
-      margin: 0 auto;
-    }
+    .verdict { background: linear-gradient(135deg, rgba(248,113,113,0.12) 0%, rgba(251,146,60,0.08) 100%); border: 1px solid rgba(248,113,113,0.3); border-radius: 12px; padding: 1.2rem 1rem; margin-bottom: 2.5rem; text-align: center; }
+    .verdict .label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.15em; color: var(--orange); margin-bottom: 0.3rem; }
+    .verdict .rating { font-size: clamp(1.1rem, 4vw, 1.6rem); font-weight: 800; color: var(--red); margin-bottom: 0.5rem; }
+    .verdict .rating-stars { font-size: 1.4rem; letter-spacing: 0.1em; margin-bottom: 0.5rem; }
+    .verdict p { color: var(--text-muted); font-size: clamp(0.8rem, 2.5vw, 0.9rem); max-width: 700px; margin: 0 auto; }
 
     /* ── Section ── */
-    section {
-      margin-bottom: 2.5rem;
-    }
-    section > h2 {
-      font-size: clamp(1.05rem, 3.5vw, 1.25rem);
-      font-weight: 700;
-      color: var(--accent);
-      border-left: 3px solid var(--accent);
-      padding-left: 0.8rem;
-      margin-bottom: 1.2rem;
-    }
+    section { margin-bottom: 2.5rem; }
+    section > h2 { font-size: clamp(1.05rem, 3.5vw, 1.25rem); font-weight: 700; color: var(--accent); border-left: 3px solid var(--accent); padding-left: 0.8rem; margin-bottom: 1.2rem; }
+    .sub-h { font-size: 0.95rem; font-weight: 700; color: var(--text); margin: 1.2rem 0 0.6rem; padding-left: 0.5rem; border-left: 2px solid var(--surface2); }
 
     /* ── Cards ── */
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 1.2rem 1rem;
-      margin-bottom: 1rem;
-    }
-    .card h3 {
-      font-size: clamp(0.9rem, 3vw, 1rem);
-      font-weight: 700;
-      margin-bottom: 0.8rem;
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      flex-wrap: wrap;
-    }
-    .card p, .card li {
-      font-size: clamp(0.82rem, 2.5vw, 0.9rem);
-      color: var(--text-muted);
-    }
-    .card ul {
-      list-style: none;
-      padding: 0;
-    }
-    .card ul li {
-      padding: 0.3rem 0 0.3rem 1.2rem;
-      position: relative;
-    }
-    .card ul li::before {
-      content: '›';
-      position: absolute;
-      left: 0;
-      color: var(--accent);
-      font-weight: bold;
-    }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 1.2rem 1rem; margin-bottom: 1rem; }
+    .card h3 { font-size: clamp(0.88rem, 3vw, 1rem); font-weight: 700; margin-bottom: 0.8rem; display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+    .card p, .card li { font-size: clamp(0.82rem, 2.5vw, 0.9rem); color: var(--text-muted); }
+    .card ul { list-style: none; padding: 0; }
+    .card ul li { padding: 0.3rem 0 0.3rem 1.2rem; position: relative; }
+    .card ul li::before { content: '›'; position: absolute; left: 0; color: var(--accent); font-weight: bold; }
 
     /* ── Flag Cards ── */
     .flag-red    { border-left: 3px solid var(--red); background: var(--red-bg); }
     .flag-orange { border-left: 3px solid var(--orange); background: var(--orange-bg); }
     .flag-yellow { border-left: 3px solid var(--yellow); background: var(--yellow-bg); }
     .flag-green  { border-left: 3px solid var(--green); background: var(--green-bg); }
-
     .flag-red h3    { color: var(--red); }
     .flag-orange h3 { color: var(--orange); }
     .flag-yellow h3 { color: var(--yellow); }
     .flag-green h3  { color: var(--green); }
 
     /* ── Grid ── */
-    .grid-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1rem;
-    }
-    @media (max-width: 640px) {
-      .grid-2 { grid-template-columns: 1fr; }
-    }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    @media (max-width: 640px) { .grid-2 { grid-template-columns: 1fr; } }
 
     /* ── Table ── */
-    .table-wrap {
-      overflow-x: auto;
-      margin-bottom: 1rem;
-    }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: clamp(0.72rem, 2.2vw, 0.85rem);
-    }
-    th {
-      background: var(--surface2);
-      color: var(--accent);
-      font-weight: 600;
-      text-align: left;
-      padding: 0.5rem 0.5rem;
-      border-bottom: 1px solid var(--border);
-      white-space: nowrap;
-    }
-    td {
-      padding: 0.5rem 0.5rem;
-      border-bottom: 1px solid rgba(71, 85, 105, 0.4);
-      color: var(--text-muted);
-    }
-    tr:hover td {
-      background: rgba(56, 189, 248, 0.03);
-    }
+    .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; margin-bottom: 1rem; }
+    table { width: 100%; border-collapse: collapse; font-size: clamp(0.7rem, 2.2vw, 0.85rem); }
+    th { background: var(--surface2); color: var(--accent); font-weight: 600; text-align: left; padding: 0.5rem; border-bottom: 1px solid var(--border); white-space: nowrap; }
+    td { padding: 0.5rem; border-bottom: 1px solid rgba(71, 85, 105, 0.4); color: var(--text-muted); }
+    tr:hover td { background: rgba(56, 189, 248, 0.03); }
     .num { text-align: right; font-variant-numeric: tabular-nums; }
     .negative { color: var(--red); }
     .positive { color: var(--green); }
 
     /* ── Timeline ── */
-    .timeline {
-      position: relative;
-      padding-left: 1.8rem;
-    }
-    .timeline::before {
-      content: '';
-      position: absolute;
-      left: 0.45rem;
-      top: 0.5rem;
-      bottom: 0.5rem;
-      width: 2px;
-      background: var(--border);
-    }
-    .timeline-item {
-      position: relative;
-      margin-bottom: 1.2rem;
-    }
-    .timeline-item::before {
-      content: '';
-      position: absolute;
-      left: -1.55rem;
-      top: 0.55rem;
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: var(--accent);
-      border: 2px solid var(--bg);
-    }
+    .timeline { position: relative; padding-left: 1.8rem; }
+    .timeline::before { content: ''; position: absolute; left: 0.45rem; top: 0.5rem; bottom: 0.5rem; width: 2px; background: var(--border); }
+    .timeline-item { position: relative; margin-bottom: 1.2rem; }
+    .timeline-item::before { content: ''; position: absolute; left: -1.55rem; top: 0.55rem; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); border: 2px solid var(--bg); }
     .timeline-item.bad::before { background: var(--red); }
-    .timeline-item .t-date {
-      font-size: 0.75rem;
-      color: var(--accent);
-      font-weight: 600;
-      margin-bottom: 0.15rem;
-    }
+    .timeline-item .t-date { font-size: 0.75rem; color: var(--accent); font-weight: 600; margin-bottom: 0.15rem; }
     .timeline-item.bad .t-date { color: var(--red); }
-    .timeline-item .t-text {
-      font-size: 0.88rem;
-      color: var(--text-muted);
-    }
+    .timeline-item .t-text { font-size: clamp(0.8rem, 2.5vw, 0.88rem); color: var(--text-muted); }
 
     /* ── Badge ── */
-    .badge {
-      display: inline-block;
-      padding: 0.15rem 0.6rem;
-      border-radius: 999px;
-      font-size: 0.7rem;
-      font-weight: 600;
-      letter-spacing: 0.05em;
-    }
+    .badge { display: inline-block; padding: 0.15rem 0.6rem; border-radius: 999px; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.05em; }
     .badge-red    { background: rgba(248,113,113,0.15); color: var(--red); }
     .badge-orange { background: rgba(251,146,60,0.15); color: var(--orange); }
     .badge-green  { background: rgba(74,222,128,0.15); color: var(--green); }
 
     /* ── Comparison ── */
-    .comparison {
-      display: grid;
-      grid-template-columns: 1fr auto 1fr;
-      gap: 0.5rem;
-      align-items: start;
-    }
-    .comparison .vs {
-      color: var(--text-muted);
-      font-size: 0.8rem;
-      font-weight: 700;
-      padding-top: 2rem;
-    }
-    @media (max-width: 640px) {
-      .comparison {
-        grid-template-columns: 1fr;
-      }
-      .comparison .vs { text-align: center; padding: 0.5rem 0; }
-    }
+    .comparison { display: grid; grid-template-columns: 1fr auto 1fr; gap: 0.5rem; align-items: start; }
+    .comparison .vs { color: var(--text-muted); font-size: 0.8rem; font-weight: 700; padding-top: 2rem; }
+    @media (max-width: 640px) { .comparison { grid-template-columns: 1fr; } .comparison .vs { text-align: center; padding: 0.5rem 0; } }
 
     /* ── Meter ── */
-    .risk-meter {
-      margin: 1rem 0;
-    }
-    .risk-meter .meter-label {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.75rem;
-      color: var(--text-muted);
-      margin-bottom: 0.3rem;
-    }
-    .meter-bar {
-      height: 8px;
-      background: var(--surface2);
-      border-radius: 999px;
-      overflow: hidden;
-    }
-    .meter-fill {
-      height: 100%;
-      border-radius: 999px;
-      transition: width 1s ease;
-    }
+    .risk-meter { margin: 1rem 0; }
+    .risk-meter .meter-label { display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--text-muted); margin-bottom: 0.3rem; }
+    .meter-bar { height: 8px; background: var(--surface2); border-radius: 999px; overflow: hidden; }
+    .meter-fill { height: 100%; border-radius: 999px; }
 
     /* ── Source list ── */
-    .sources {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 1.2rem 1rem;
-    }
-    .sources h3 {
-      font-size: 0.9rem;
-      color: var(--accent);
-      margin-bottom: 0.8rem;
-    }
-    .sources ol {
-      padding-left: 1.2rem;
-    }
-    .sources li {
-      font-size: clamp(0.72rem, 2.2vw, 0.8rem);
-      color: var(--text-muted);
-      margin-bottom: 0.5rem;
-      line-height: 1.5;
-    }
-    .sources a {
-      color: var(--accent);
-      text-decoration: none;
-      word-break: break-all;
-    }
+    .sources { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 1.2rem 1rem; }
+    .sources h3 { font-size: 0.9rem; color: var(--accent); margin-bottom: 0.8rem; }
+    .sources ol { padding-left: 1.2rem; }
+    .sources li { font-size: clamp(0.72rem, 2.2vw, 0.8rem); color: var(--text-muted); margin-bottom: 0.5rem; line-height: 1.5; }
+    .sources a { color: var(--accent); text-decoration: none; word-break: break-all; }
     .sources a:hover { text-decoration: underline; }
 
     /* ── Summary Box ── */
-    .summary-box {
-      background: linear-gradient(135deg, var(--surface) 0%, rgba(30, 41, 59, 0.8) 100%);
-      border: 1px solid var(--accent);
-      border-radius: 12px;
-      padding: 1.2rem 1rem;
-      margin-bottom: 2rem;
-    }
-    .summary-box h3 {
-      color: var(--accent);
-      font-size: clamp(1rem, 3vw, 1.1rem);
-      margin-bottom: 1rem;
-    }
-    .summary-box .point {
-      display: flex;
-      gap: 0.6rem;
-      margin-bottom: 1rem;
-      font-size: clamp(0.82rem, 2.5vw, 0.9rem);
-    }
-    .summary-box .point .icon {
-      flex-shrink: 0;
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.75rem;
-      font-weight: 700;
-      margin-top: 0.1rem;
-    }
+    .summary-box { background: linear-gradient(135deg, var(--surface) 0%, rgba(30, 41, 59, 0.8) 100%); border: 1px solid var(--accent); border-radius: 12px; padding: 1.2rem 1rem; margin-bottom: 2rem; }
+    .summary-box h3 { color: var(--accent); font-size: clamp(1rem, 3vw, 1.1rem); margin-bottom: 1rem; }
+    .summary-box .point { display: flex; gap: 0.6rem; margin-bottom: 1rem; font-size: clamp(0.82rem, 2.5vw, 0.9rem); }
+    .summary-box .point .icon { flex-shrink: 0; width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 700; margin-top: 0.1rem; }
     .icon-red { background: rgba(248,113,113,0.2); color: var(--red); }
     .icon-orange { background: rgba(251,146,60,0.2); color: var(--orange); }
     .icon-yellow { background: rgba(251,191,36,0.2); color: var(--yellow); }
 
     /* ── KV pairs ── */
-    .kv {
-      display: grid;
-      grid-template-columns: 110px 1fr;
-      gap: 0.3rem 0.8rem;
-      font-size: clamp(0.8rem, 2.5vw, 0.88rem);
-    }
-    .kv dt {
-      color: var(--text-muted);
-      font-weight: 600;
-    }
-    .kv dd {
-      color: var(--text);
-      word-break: break-word;
-    }
-    @media (max-width: 480px) {
-      .kv {
-        grid-template-columns: 100px 1fr;
-        gap: 0.2rem 0.6rem;
-      }
-    }
+    .kv { display: grid; grid-template-columns: 110px 1fr; gap: 0.3rem 0.8rem; font-size: clamp(0.8rem, 2.5vw, 0.88rem); }
+    .kv dt { color: var(--text-muted); font-weight: 600; }
+    .kv dd { color: var(--text); word-break: break-word; }
+    @media (max-width: 480px) { .kv { grid-template-columns: 100px 1fr; gap: 0.2rem 0.6rem; } }
 
-    .divider {
-      border: none;
-      border-top: 1px solid var(--border);
-      margin: 2rem 0;
-    }
+    .divider { border: none; border-top: 1px solid var(--border); margin: 2rem 0; }
+    .note { font-size: 0.78rem; color: var(--text-muted); font-style: italic; margin-top: 1rem; }
 
-    .note {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      font-style: italic;
-      margin-top: 1rem;
-    }
+    /* ── Stat Cards ── */
+    .stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 0.8rem; margin-bottom: 1rem; }
+    .stat { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 0.8rem; text-align: center; }
+    .stat .stat-val { font-size: 1.3rem; font-weight: 800; color: var(--text); }
+    .stat .stat-label { font-size: 0.7rem; color: var(--text-muted); margin-top: 0.2rem; }
+
+    /* ── Collapsible ── */
+    details { margin-bottom: 0.8rem; }
+    details summary { cursor: pointer; font-size: 0.9rem; font-weight: 600; color: var(--accent); padding: 0.5rem 0; }
+    details summary:hover { color: var(--text); }
+    details[open] summary { margin-bottom: 0.5rem; }
 
     /* ── Mobile ── */
     @media (max-width: 480px) {
       .hero { padding: 2rem 1rem 1.8rem; }
       .container { padding: 1.5rem 0.8rem 3rem; }
-      .verdict { padding: 1rem 0.8rem; }
-      .verdict p { font-size: 0.82rem; }
       .card { padding: 1rem 0.8rem; border-radius: 8px; }
       .card ul li { padding-left: 1rem; font-size: 0.82rem; }
       .timeline { padding-left: 1.4rem; }
       .timeline-item .t-text { font-size: 0.82rem; }
       .timeline-item::before { left: -1.2rem; width: 8px; height: 8px; }
       .summary-box { padding: 1rem 0.8rem; }
-      .grid-2 { gap: 0.8rem; }
-      .table-wrap { -webkit-overflow-scrolling: touch; }
       td, th { padding: 0.4rem; }
-      .sources { padding: 1rem 0.8rem; }
-      .note { font-size: 0.72rem; }
-      .badge { font-size: 0.65rem; }
+      .stat-grid { grid-template-columns: repeat(2, 1fr); }
+      .stat .stat-val { font-size: 1.1rem; }
     }
-
-    /* ── Tablet ── */
-    @media (min-width: 481px) and (max-width: 768px) {
-      .hero { padding: 2.5rem 1.5rem 2rem; }
-      .container { padding: 1.8rem 1.2rem 3.5rem; }
-    }
-
-    /* ── Touch-friendly tap targets ── */
     @media (pointer: coarse) {
-      .sources a {
-        display: inline-block;
-        padding: 0.2rem 0;
-      }
+      .sources a { display: inline-block; padding: 0.2rem 0; }
       td, th { padding: 0.6rem 0.5rem; }
     }
-
-    /* Print */
     @media print {
       body { background: #fff; color: #1a1a1a; }
       .card, .verdict, .sources, .summary-box { border-color: #ccc; background: #f9f9f9; }
       th { background: #eee; }
-      .flag-red, .flag-orange, .flag-yellow, .flag-green { background: #f9f9f9; }
     }
   </style>
 </head>
@@ -454,258 +195,443 @@
 
 <div class="container">
 
+  <!-- ══════════ TOC ══════════ -->
+  <nav class="toc">
+    <h3>目次</h3>
+    <ol>
+      <li><a href="#sec1">業務提携の概要</a></li>
+      <li><a href="#sec2">売れるネット広告社グループ — 企業概要</a></li>
+      <li><a href="#sec3">経営陣・ガバナンス</a></li>
+      <li><a href="#sec4">業績推移・財務分析</a></li>
+      <li><a href="#sec5">M&A・事業多角化の実態</a></li>
+      <li><a href="#sec6">IR（適時開示）手法の分析</a></li>
+      <li><a href="#sec7">訴訟・行政処分・トラブル歴</a></li>
+      <li><a href="#sec8">ビットコイン・セイヴァーの検証</a></li>
+      <li><a href="#sec9">ウルフ村田（村田美夏）— 問題歴</a></li>
+      <li><a href="#sec10">レッドフラグ一覧</a></li>
+      <li><a href="#sec11">総合判断</a></li>
+    </ol>
+  </nav>
+
   <!-- ══════════ VERDICT ══════════ -->
   <div class="verdict">
     <div class="label">総合リスク評価</div>
     <div class="rating-stars" style="color:var(--red);">&#9632;&#9632;&#9632;&#9632;&#9633;</div>
-    <div class="rating">高リスク — 複数の重大な懸念あり</div>
-    <p>暗号資産復旧の技術力には一定の裏付けがあるものの、提携相手の信頼性・IR手法・企業ガバナンスに深刻な疑問点が存在します。投資判断には極めて慎重な姿勢が必要です。</p>
+    <div class="rating">高リスク — 複数の重大な構造的懸念</div>
+    <p>技術力に一定の裏付けがある一方、企業ガバナンス・IR手法・提携相手の信頼性・財務体質に深刻な問題が複合的に存在します。</p>
+  </div>
+
+  <!-- ══════════ KEY STATS ══════════ -->
+  <div class="stat-grid">
+    <div class="stat"><div class="stat-val" style="color:var(--red);">4期連続</div><div class="stat-label">営業赤字（実質）</div></div>
+    <div class="stat"><div class="stat-val">234円→3,400円</div><div class="stat-label">上場来 安値→高値</div></div>
+    <div class="stat"><div class="stat-val" style="color:var(--orange);">年100件超</div><div class="stat-label">IR/プレスリリース</div></div>
+    <div class="stat"><div class="stat-val" style="color:var(--red);">62%</div><div class="stat-label">創業者の議決権比率</div></div>
+    <div class="stat"><div class="stat-val" style="color:var(--orange);">0社</div><div class="stat-label">アナリストカバレッジ</div></div>
+    <div class="stat"><div class="stat-val" style="color:var(--red);">連続敗訴</div><div class="stat-label">メディア訴訟（地裁→高裁）</div></div>
   </div>
 
   <!-- ══════════ 1. 提携概要 ══════════ -->
-  <section>
+  <section id="sec1">
     <h2>1. 業務提携の概要</h2>
     <div class="card">
       <h3>適時開示の内容</h3>
       <dl class="kv">
-        <dt>発表日</dt>
-        <dd>2026年5月7日</dd>
-        <dt>開示企業</dt>
-        <dd>売れるネット広告社グループ株式会社（東証グロース：9235）</dd>
-        <dt>提携当事者</dt>
-        <dd>連結子会社 ビットコイン・セイヴァー株式会社 × ウルフ村田（村田美夏）氏</dd>
-        <dt>提携内容</dt>
-        <dd>ウルフ村田氏の投資家コミュニティを通じた暗号資産復旧案件の継続的送客</dd>
-        <dt>報酬体系</dt>
-        <dd>成功報酬型：復旧資産額の <strong>40〜50%</strong>（着手金100万円〜、復旧不可時は全額返金）</dd>
-        <dt>現状の案件</dt>
-        <dd>「数億円規模の複数案件がすでに稼働」と発表</dd>
-        <dt>市場規模</dt>
-        <dd>「失われた60兆円」のアクセス不能暗号資産を対象と主張</dd>
+        <dt>発表日</dt><dd>2026年5月7日</dd>
+        <dt>開示企業</dt><dd>売れるネット広告社グループ株式会社（東証グロース：9235）</dd>
+        <dt>提携当事者</dt><dd>連結子会社 ビットコイン・セイヴァー株式会社 × ウルフ村田（村田美夏）氏</dd>
+        <dt>提携内容</dt><dd>ウルフ村田氏の投資家コミュニティを通じた暗号資産復旧案件の継続的送客</dd>
+        <dt>報酬体系</dt><dd>成功報酬型：復旧資産額の <strong>40〜50%</strong>（着手金100万円〜、復旧不可時は全額返金）</dd>
+        <dt>現状の案件</dt><dd>「数億円規模の複数案件がすでに稼働」と発表</dd>
+        <dt>市場規模</dt><dd>「失われた60兆円」のアクセス不能暗号資産を対象と主張</dd>
       </dl>
     </div>
   </section>
 
-  <!-- ══════════ 2. 登場人物・企業 ══════════ -->
-  <section>
-    <h2>2. 関係者の調査結果</h2>
+  <!-- ══════════ 2. 企業概要 ══════════ -->
+  <section id="sec2">
+    <h2>2. 売れるネット広告社グループ — 企業概要</h2>
 
-    <div class="comparison">
-      <!-- 売れるネット広告社 -->
-      <div class="card">
-        <h3>売れるネット広告社グループ（9235）</h3>
-        <dl class="kv">
-          <dt>設立</dt>
-          <dd>2010年（2023年10月 東証グロース上場）</dd>
-          <dt>本業</dt>
-          <dd>D2C向けネット広告コンサル</dd>
-          <dt>代表</dt>
-          <dd>植木原宗平（CEO）</dd>
-          <dt>時価総額</dt>
-          <dd>約46〜57億円（2026年5月時点）</dd>
-          <dt>IPO価格</dt>
-          <dd>910円（初値 837円）</dd>
-          <dt>現在株価</dt>
-          <dd>約576〜621円（IPO価格の約65%）</dd>
-        </dl>
+    <div class="card">
+      <h3>基本情報</h3>
+      <dl class="kv">
+        <dt>設立</dt><dd>2010年3月1日</dd>
+        <dt>上場</dt><dd>2023年10月23日（東証グロース）</dd>
+        <dt>本社</dt><dd>福岡県福岡市早良区百道浜2丁目3番8号</dd>
+        <dt>創業者</dt><dd>加藤公一レオ（現・取締役会長）</dd>
+        <dt>現CEO</dt><dd>植木原宗平（2026年1月就任）</dd>
+        <dt>本業</dt><dd>D2C（ネット通販）向けデジタルマーケティング支援</dd>
+        <dt>時価総額</dt><dd>約46〜57億円（2026年5月時点）</dd>
+        <dt>従業員数</dt><dd>連結子会社7社を含むグループ</dd>
+      </dl>
+    </div>
+
+    <div class="card">
+      <h3>事業セグメント構成（2026年7月期予想）</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>セグメント</th><th class="num">売上高</th><th class="num">営業利益</th><th>概要</th></tr></thead>
+          <tbody>
+            <tr><td>D2Cマーケティング支援</td><td class="num">8.33億円</td><td class="num positive">+1.62億円</td><td>本業。売れるD2Cつくーる（月額14.9万円SaaS）等</td></tr>
+            <tr><td>グローバル情報通信（JCNT）</td><td class="num">安定収益</td><td class="num positive">黒字</td><td>Wi-Fiルーター等BtoBレンタル、世界150カ国展開</td></tr>
+            <tr><td>越境EC支援・自社D2C</td><td class="num">1.03億円</td><td class="num">—</td><td>TikTokライブコマースが急成長（前年比3.3倍）</td></tr>
+            <tr><td>ビジュアルDX・Web3</td><td class="num">1.50億円</td><td class="num positive">+0.30億円</td><td>暗号資産復旧（ビットコイン・セイヴァー）</td></tr>
+            <tr><td>AIマーケティング</td><td class="num">0.12億円</td><td class="num">—</td><td>「売るAI」「買うAI」シリーズ</td></tr>
+          </tbody>
+        </table>
       </div>
+      <p class="note">※ 2025年7月期実績では、本業のD2Cマーケティング支援のセグメント損失は約1.03億円。黒字化は2026年7月期予想が初。</p>
+    </div>
 
-      <div class="vs">VS</div>
-
-      <!-- ウルフ村田 -->
-      <div class="card">
-        <h3>ウルフ村田（村田美夏）</h3>
-        <dl class="kv">
-          <dt>生年月日</dt>
-          <dd>1969年7月20日（56歳）</dd>
-          <dt>自称経歴</dt>
-          <dd>東大卒・年間2億稼ぐ億トレーダー</dd>
-          <dt>実態</dt>
-          <dd>裁判で口座残高1.6万円が判明</dd>
-          <dt>X(Twitter)</dt>
-          <dd>@muratamika2021</dd>
-          <dt>肩書</dt>
-          <dd>投資系インフルエンサー</dd>
-          <dt>有罪判決</dt>
-          <dd>懲役6ヶ月・執行猶予3年（名誉毀損）</dd>
-        </dl>
+    <div class="card">
+      <h3>主要株主構成</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>株主</th><th class="num">持株比率</th><th>備考</th></tr></thead>
+          <tbody>
+            <tr><td><strong>加藤公一レオ（創業者・会長）</strong></td><td class="num">33.87%</td><td>個人保有分</td></tr>
+            <tr><td><strong>レオアセットマネジメント</strong></td><td class="num">30.97%</td><td>加藤氏の資産管理会社</td></tr>
+            <tr style="border-top:2px solid var(--border);"><td><strong>加藤氏 実質合計</strong></td><td class="num" style="color:var(--red);font-weight:700;">約62%</td><td>典型的なオーナー支配企業</td></tr>
+            <tr><td>楽天証券</td><td class="num">4.11%</td><td>—</td></tr>
+            <tr><td>金融機関</td><td class="num">0.49%</td><td>機関投資家保有は極めて少ない</td></tr>
+            <tr><td>外国法人等</td><td class="num">0.79%</td><td>海外勢もほぼ不在</td></tr>
+          </tbody>
+        </table>
       </div>
     </div>
   </section>
 
-  <!-- ══════════ 3. 業績推移 ══════════ -->
-  <section>
-    <h2>3. 売れるネット広告社グループ — 業績推移</h2>
+  <!-- ══════════ 3. 経営陣 ══════════ -->
+  <section id="sec3">
+    <h2>3. 経営陣・ガバナンス</h2>
 
-    <div class="card">
+    <div class="comparison">
+      <div class="card">
+        <h3>創業者：加藤公一レオ（会長）</h3>
+        <dl class="kv">
+          <dt>生年月日</dt><dd>1975年8月8日（ブラジル生まれ）</dd>
+          <dt>学歴</dt><dd>西南学院大学経済学部卒</dd>
+          <dt>経歴</dt><dd>三菱商事 → Havas Worldwide → ADK（一人で全社ネット広告売上の1/4を稼いだとされる）</dd>
+          <dt>持株比率</dt><dd>約62%（実質支配株主）</dd>
+          <dt>役員報酬</dt><dd>年額60万円に自主減額（実質無報酬）</dd>
+          <dt>特記事項</dt><dd>2026年1月に社長→会長に退くも議決権で完全支配を維持</dd>
+        </dl>
+      </div>
+      <div class="vs">＆</div>
+      <div class="card">
+        <h3>現CEO：植木原宗平</h3>
+        <dl class="kv">
+          <dt>生年月日</dt><dd>1983年12月9日</dd>
+          <dt>学歴</dt><dd>中央大学商学部卒</dd>
+          <dt>経歴</dt><dd>大日本商事 → DNPグループ → JR九州グループ → アクセンチュア → freee → 2019年に入社（経理担当）</dd>
+          <dt>持株比率</dt><dd><strong style="color:var(--red);">0株</strong></dd>
+          <dt>就任</dt><dd>2026年1月5日にCEO就任</dd>
+          <dt>実績</dt><dd>内部統制を一から構築し上場を実現した中心人物</dd>
+        </dl>
+      </div>
+    </div>
+
+    <div class="card flag-orange">
+      <h3>&#x26A0; 社外取締役の独立性に疑問</h3>
       <div class="table-wrap">
         <table>
-          <thead>
-            <tr>
-              <th>決算期</th>
-              <th class="num">売上高</th>
-              <th class="num">営業利益</th>
-              <th class="num">時価総額</th>
-              <th>備考</th>
-            </tr>
-          </thead>
+          <thead><tr><th>社外取締役</th><th>経歴</th><th>加藤氏との関係</th></tr></thead>
           <tbody>
-            <tr>
-              <td>2021年7月期</td>
-              <td class="num">—</td>
-              <td class="num positive">+1.84億円</td>
-              <td class="num">—</td>
-              <td>黒字期（上場前）</td>
-            </tr>
-            <tr>
-              <td>2022年7月期</td>
-              <td class="num">—</td>
-              <td class="num negative">赤字転換</td>
-              <td class="num">—</td>
-              <td>大口取引先の取引額減少</td>
-            </tr>
-            <tr>
-              <td>2023年7月期</td>
-              <td class="num">8.44億円</td>
-              <td class="num negative">赤字継続</td>
-              <td class="num">—</td>
-              <td>10月に東証グロース上場</td>
-            </tr>
-            <tr>
-              <td>2024年7月期</td>
-              <td class="num">9.59億円</td>
-              <td class="num negative">赤字継続</td>
-              <td class="num">234.6億円</td>
-              <td>売上微増も赤字脱却できず</td>
-            </tr>
-            <tr>
-              <td>2025年7月期</td>
-              <td class="num">16.5億円</td>
-              <td class="num negative">赤字継続</td>
-              <td class="num">150.8億円</td>
-              <td>M&A等で売上拡大も赤字</td>
-            </tr>
-            <tr>
-              <td>2026年7月期<br><span class="badge badge-orange">予想</span></td>
-              <td class="num">18.8億円</td>
-              <td class="num positive">+0.14億円</td>
-              <td class="num">約46〜57億円</td>
-              <td>ようやく黒字化予想（純利益200万円）</td>
-            </tr>
+            <tr><td>池戸秀勝</td><td>旭通信社（現ADK）で40年勤務、執行役員</td><td style="color:var(--orange);"><strong>ADK時代の上司/同僚</strong></td></tr>
+            <tr><td>瀧本 岳</td><td>Havas Worldwide → サイバーエージェント → マイクロアド取締役</td><td style="color:var(--orange);"><strong>Havas時代の同僚</strong></td></tr>
+            <tr><td>播摩洋平</td><td>三菱商事法務部 → 弁護士</td><td style="color:var(--orange);"><strong>三菱商事時代の同僚</strong></td></tr>
           </tbody>
         </table>
       </div>
+      <p>社外取締役3名全員が<strong>創業者・加藤公一レオの前職人脈</strong>から招聘。形式上は独立社外取締役だが、実質的な独立性には重大な疑問あり。女性取締役は0名。</p>
+    </div>
 
-      <div class="grid-2" style="margin-top:1rem;">
+    <div class="card flag-yellow">
+      <h3>&#x26A0; ガバナンス上の構造的リスク</h3>
+      <ul>
+        <li><strong>支配株主リスク：</strong>加藤氏が議決権62%超を保有。社長→会長に退いても完全支配を維持</li>
+        <li><strong>新CEOは持株0：</strong>植木原氏は経営権なく、雇われ経営者の位置づけ</li>
+        <li><strong>任意の指名・報酬委員会：</strong>設置していない可能性が高い</li>
+        <li><strong>訴訟的経営スタイル：</strong>批判的言論に対する積極的な訴訟提起（SLAPP訴訟的性格との指摘）</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ══════════ 4. 業績推移 ══════════ -->
+  <section id="sec4">
+    <h2>4. 業績推移・財務分析</h2>
+
+    <div class="card">
+      <h3>年度別業績推移</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>決算期</th><th class="num">売上高</th><th class="num">営業利益</th><th class="num">純利益</th><th class="num">EPS</th><th>備考</th></tr></thead>
+          <tbody>
+            <tr><td>2019/07</td><td class="num">18.9億円</td><td class="num">—</td><td class="num positive">+1.04億円</td><td class="num">17.39円</td><td>—</td></tr>
+            <tr><td>2020/07</td><td class="num">27.7億円</td><td class="num">—</td><td class="num positive">+1.37億円</td><td class="num">22.83円</td><td>売上ピーク</td></tr>
+            <tr><td>2021/07</td><td class="num">24.0億円</td><td class="num positive">+1.84億円</td><td class="num positive">+1.35億円</td><td class="num">22.46円</td><td>最後の黒字期</td></tr>
+            <tr><td>2022/07</td><td class="num" style="color:var(--orange);">8.4億円</td><td class="num negative">-0.78億円</td><td class="num negative">-0.53億円</td><td class="num negative">-8.82円</td><td>収益認識変更で売上急減 + 赤字転換</td></tr>
+            <tr><td>2023/07</td><td class="num">9.6億円</td><td class="num positive">+1.51億円</td><td class="num positive">+1.13億円</td><td class="num">18.88円</td><td>10月上場。一時黒字回復</td></tr>
+            <tr><td>2024/07</td><td class="num">7.6億円</td><td class="num negative">-3.08億円</td><td class="num negative">-3.27億円</td><td class="num negative">-48.74円</td><td>M&A費用増・下方修正</td></tr>
+            <tr><td>2025/07</td><td class="num">15.7億円</td><td class="num negative">-1.67億円</td><td class="num negative">-4.44億円</td><td class="num negative">-61.57円</td><td>のれん減損で過去最大の赤字</td></tr>
+            <tr><td>2026/07<br><span class="badge badge-orange">予想</span></td><td class="num">18.8億円</td><td class="num positive">+0.14億円</td><td class="num positive">+0.02億円</td><td class="num">0.26円</td><td>初の通期営業黒字を計画（薄い）</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card flag-red">
+      <h3>赤字の構造的原因</h3>
+      <ul>
+        <li><strong>収益認識基準の変更（2022年）：</strong>広告費を「総額」→「純額」に変更。売上が24億→8.4億に見かけ上65%減少</li>
+        <li><strong>成果報酬型広告の収益悪化：</strong>大手クライアントの広告費用対効果悪化で出稿量減少</li>
+        <li><strong>M&Aの失敗：</strong>のれん減損を計上（オルクス社関連）。「買って伸ばす」実績が乏しい</li>
+        <li><strong>子会社の行政処分：</strong>オルリンクス製薬が消費者庁から業務停止命令（2024年4月）</li>
+        <li><strong>利益剰余金がマイナス転換：</strong>-1.38億円（2025年7月期末）</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>キャッシュフロー・財務健全性</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>年度</th><th class="num">営業CF</th><th class="num">投資CF</th><th class="num">財務CF</th><th class="num">現金残高</th></tr></thead>
+          <tbody>
+            <tr><td>2023/07</td><td class="num positive">+2.64億円</td><td class="num negative">-0.45億円</td><td class="num">-0.02億円</td><td class="num">3.87億円</td></tr>
+            <tr><td>2024/07</td><td class="num negative">-3.85億円</td><td class="num negative">-1.91億円</td><td class="num positive">+4.67億円</td><td class="num">2.78億円</td></tr>
+            <tr><td>2025/07</td><td class="num negative">-0.58億円</td><td class="num negative">-0.92億円</td><td class="num positive">+3.56億円</td><td class="num">4.84億円</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="grid-2">
         <div>
-          <p style="font-size:0.82rem; color:var(--text-muted);">
-            <strong style="color:var(--orange);">注目ポイント：</strong>PER 約2,300〜2,900倍、PBR 約6.8〜8.5倍。黒字化予想でも純利益わずか200万円。時価総額は上場時の約1/5に縮小。
-          </p>
+          <p style="font-size:0.82rem; color:var(--text-muted);"><strong style="color:var(--red);">懸念：</strong>営業CFが2期連続マイナス。借入＋新株予約権（2.9億円調達）で資金繰りを維持。有利子負債6.83億円（前年比+76%）、自己資本比率33.7%。</p>
         </div>
         <div>
           <div class="risk-meter">
-            <div class="meter-label"><span>割安</span><span>割高</span></div>
-            <div class="meter-bar">
-              <div class="meter-fill" style="width:92%; background: linear-gradient(90deg, var(--yellow), var(--red));"></div>
-            </div>
+            <div class="meter-label"><span>健全</span><span>危険</span></div>
+            <div class="meter-bar"><div class="meter-fill" style="width:70%; background: linear-gradient(90deg, var(--yellow), var(--orange));"></div></div>
           </div>
-          <p style="font-size:0.75rem; color:var(--text-muted); text-align:center;">バリュエーション：極めて割高</p>
+          <p style="font-size:0.75rem; color:var(--text-muted); text-align:center;">財務健全性：注意が必要</p>
         </div>
       </div>
     </div>
+
+    <div class="card">
+      <h3>株価推移</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>時期</th><th class="num">高値</th><th class="num">安値</th><th>材料</th></tr></thead>
+          <tbody>
+            <tr><td>2023年10月（上場）</td><td class="num">—</td><td class="num">初値837円</td><td>公募910円から公募割れ</td></tr>
+            <tr><td>2023年12月</td><td class="num">—</td><td class="num negative">234円</td><td><strong>上場来安値</strong>。上場後の売り圧力</td></tr>
+            <tr><td>2024年1〜2月</td><td class="num positive">3,400円</td><td class="num">234円</td><td><strong>約14.5倍に急騰</strong>。オルリンクス子会社化→9日連続S高→マネーゲーム化</td></tr>
+            <tr><td>2024年4月</td><td class="num">—</td><td class="num">急落</td><td>オルリンクス製薬に業務停止命令</td></tr>
+            <tr><td>2024年8月</td><td class="num">—</td><td class="num">急落</td><td>業績を黒字→3.25億円赤字に下方修正</td></tr>
+            <tr><td>2025年4月</td><td class="num">—</td><td class="num negative">348円</td><td>年初来安値</td></tr>
+            <tr><td>2025年6月</td><td class="num positive">2,015円</td><td class="num">—</td><td>TikTok Shop等の成長戦略で急騰</td></tr>
+            <tr><td>2026年5月</td><td class="num">893円</td><td class="num">501円</td><td>現在のレンジ</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size:0.82rem; color:var(--text-muted);"><strong style="color:var(--orange);">特徴：</strong>上場来安値234円〜高値3,400円（約14.5倍）という異常なボラティリティ。材料IRで急騰→剥落を繰り返す典型的なマネーゲーム銘柄。</p>
+    </div>
   </section>
 
-  <!-- ══════════ 4. ビットコイン・セイヴァー ══════════ -->
-  <section>
-    <h2>4. ビットコイン・セイヴァーの検証</h2>
+  <!-- ══════════ 5. M&A ══════════ -->
+  <section id="sec5">
+    <h2>5. M&A・事業多角化の実態</h2>
+
+    <div class="card">
+      <h3>M&A履歴</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>時期</th><th>買収先</th><th class="num">金額</th><th>結果</th></tr></thead>
+          <tbody>
+            <tr><td>2024年2月</td><td>グルプス（Webマーケ）</td><td class="num">3.37億円</td><td class="negative">のれん減損を計上。赤字要因に</td></tr>
+            <tr><td>2024年2月</td><td>オルリンクス製薬（D2C通販）</td><td class="num">100万円</td><td class="negative">買収後に消費者庁から業務停止命令</td></tr>
+            <tr><td>2024年8月</td><td>JCNT（通信機器レンタル）</td><td class="num">非公表</td><td>売上7.68億円・営業利益3,300万円。唯一の成功例</td></tr>
+            <tr><td>2024年9月</td><td>JCNT International（米国）</td><td class="num">非公表</td><td>JCNT米国子会社</td></tr>
+            <tr><td>2026年4月</td><td>ADWAYS CHINA・ASIA</td><td class="num">非公表</td><td>年間取扱高33億円・黒字。評価未定</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size:0.82rem; color:var(--text-muted);margin-top:0.5rem;"><strong>上場後2年で8社M&A、3社新設、4新規事業、19社と業務提携</strong>と発表。中期計画「Ureru100」では4年で売上100億円を目標（うちM&Aで60〜80億円）。</p>
+    </div>
+
+    <div class="card flag-orange">
+      <h3>&#x26A0; 事業多角化の問題点</h3>
+      <ul>
+        <li><strong>本業との一貫性の欠如：</strong>D2C広告 → Wi-Fiルーター → 暗号資産復旧 → 暗号資産決済 → NFT → GPU → TikTok EC → AIマーケティング と脈絡のない多角化</li>
+        <li><strong>M&Aの失敗実績：</strong>グルプス＋オルリンクス製薬は統合後にのれん減損、行政処分</li>
+        <li><strong>「買って伸ばす」実績が乏しい：</strong>JCNTのみが安定収益。他は赤字または未証明</li>
+        <li><strong>新規子会社の乱立：</strong>ビットコイン・セイヴァー、GANECCI、売れる越境EC社、売れるD2C業界M&A社…実態が伴うか不透明</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ══════════ 6. IR手法 ══════════ -->
+  <section id="sec6">
+    <h2>6. IR（適時開示）手法の分析</h2>
+
+    <div class="card flag-red">
+      <h3>&#x1F4E2; 異常なIR発信パターン</h3>
+      <div class="grid-2">
+        <div>
+          <ul>
+            <li><strong>年間100件超</strong>の適時開示/プレスリリース（通常の同規模企業の<strong>10倍以上</strong>）</li>
+            <li>煽り的な修飾語の多用：「覇権確定」「制圧」「独占」「革命」「最強タッグ」「歴史的」</li>
+            <li>絵文字の大量使用：🚀📈🔥✨❗</li>
+            <li>「速報」「重要」の乱発：「【特大IR】」「【超重要速報】」</li>
+          </ul>
+        </div>
+        <div>
+          <ul>
+            <li>著名人の名前をIRタイトルに直接使用（堀江貴文、ウルフ村田、フジマナ、ヒカル等）</li>
+            <li>TAM（総市場規模）の数字を繰り返し強調：「60兆円市場」「1,447億円規模」</li>
+            <li>提訴をIRで大々的に発表 → <strong>敗訴は開示しない</strong></li>
+            <li><strong>アナリストカバレッジはゼロ</strong>。機関投資家の評価を受けていない</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>暗号資産関連IRの時系列（株価材料の作り方）</h3>
+      <div class="timeline">
+        <div class="timeline-item"><div class="t-date">2025年9月</div><div class="t-text">ビットコイン・セイヴァー設立決議</div></div>
+        <div class="timeline-item"><div class="t-date">2025年12月</div><div class="t-text">設立完了 — 「60兆円市場」への参入を強調</div></div>
+        <div class="timeline-item"><div class="t-date">2026年1月</div><div class="t-text">初回案件成功（0.2BTC=約300万円）</div></div>
+        <div class="timeline-item"><div class="t-date">2026年1月</div><div class="t-text"><strong>CryptoDiver提携 — 「1,447億円市場への独占アクセス権」→ ストップ高</strong></div></div>
+        <div class="timeline-item"><div class="t-date">2026年3月</div><div class="t-text">169BTC大型案件受託 / GANECCI設立（暗号資産決済参入）</div></div>
+        <div class="timeline-item"><div class="t-date">2026年3月</div><div class="t-text"><strong>堀江貴文氏のETH復旧成功 — ストップ高</strong></div></div>
+        <div class="timeline-item"><div class="t-date">2026年4月</div><div class="t-text">フジマナ氏（暗号資産YouTuber国内No.1）と送客パートナーシップ</div></div>
+        <div class="timeline-item"><div class="t-date">2026年4月</div><div class="t-text">151BTC（約15億円）の超大型案件受託</div></div>
+        <div class="timeline-item bad"><div class="t-date">2026年5月7日</div><div class="t-text"><strong>ウルフ村田と業務提携 — 「最強タッグ」「60兆円市場を独占」🚀🚀</strong></div></div>
+        <div class="timeline-item"><div class="t-date">2026年5月13日</div><div class="t-text">約1億円規模・45万XRP回収案件受託</div></div>
+      </div>
+      <p style="margin-top:0.8rem; font-size:0.82rem; color:var(--text-muted);"><strong style="color:var(--yellow);">パターン：</strong>ほぼ毎週のように暗号資産関連の「材料IR」を投下。有名人の名前を使った案件報告 → ストップ高 → 反落を繰り返す。Yahoo!掲示板では「オオカミ少年効果」「IR芸」と批判されている。</p>
+    </div>
+
+    <div class="card">
+      <h3>投資家・メディアの評価</h3>
+      <ul>
+        <li><strong>Yahoo!掲示板：</strong>「仕手株の末路」「ホリエと村田の作ったイナゴの山」「何も出さない日のほうが株価が上がる」</li>
+        <li><strong>田端信太郎氏：</strong>関連投稿に「あーぁ。。。」（暗に批判的ニュアンス）</li>
+        <li><strong>山本一郎氏：</strong>「時価総額85億円程度のグロース系中小株で、さほど実績があるわけでもすごく期待されているわけでもない微妙な銘柄」「周囲に盲動を止められる人物がいない独裁的経営体制」</li>
+        <li><strong>FRIDAY：</strong>「言論活動を委縮させる」「健全な資本市場の発展を阻害する」と報道</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ══════════ 7. 訴訟・行政処分 ══════════ -->
+  <section id="sec7">
+    <h2>7. 訴訟・行政処分・トラブル歴</h2>
+
+    <div class="card flag-red">
+      <h3>&#x2696; vs Suan（ウェブメディア）— 連続敗訴</h3>
+      <ul>
+        <li><strong>2024年3月：</strong>メディア「Suan」を民事訴訟＋刑事告訴。「重要IR」として大々的に開示</li>
+        <li><strong>2024年12月（東京地裁）：</strong>売れるネット広告社の<strong>請求を棄却</strong>。裁判所は同社の手法を「社会通念上悪質」「著しく事実に相違する広告」と認定</li>
+        <li><strong>2025年7月（東京高裁）：</strong>控訴も<strong>棄却</strong></li>
+        <li><strong>2025年11月：</strong>刑事告訴も<strong>不起訴処分</strong></li>
+        <li style="color:var(--red);"><strong>問題：</strong>提訴時には「重要IR」で開示したが、<strong>敗訴の事実は適切に開示していない</strong></li>
+      </ul>
+    </div>
+
+    <div class="card flag-red">
+      <h3>&#x1F6A8; オルリンクス製薬 — 消費者庁から業務停止命令</h3>
+      <ul>
+        <li><strong>2024年4月9日：</strong>子会社オルリンクス製薬が特定商取引法違反（解約妨害・虚偽表示）で<strong>3ヶ月間の一部業務停止命令</strong></li>
+        <li>健康食品「ZiGMα」のLP上で「自動音声で簡単に解約できる」と表示していたが、実際はSMS→LINE登録→アンケート回答という煩雑な手続き</li>
+        <li>元社長に同期間の<strong>業務禁止命令</strong></li>
+        <li>親会社は「グループ加入前の問題」と釈明</li>
+      </ul>
+    </div>
+
+    <div class="card flag-orange">
+      <h3>&#x26A0; その他の訴訟・批判封殺行為</h3>
+      <ul>
+        <li>Yahoo!ファイナンス掲示板ユーザー（Green Creation代表）を特定・民事訴訟・刑事告訴</li>
+        <li>九州大学特任准教授・松永正樹氏をSNS発言を理由に名誉毀損で提訴（2019年）</li>
+        <li>FID（侍カート運営）を不正競争防止法違反で提訴（2017年）→ 和解だが双方の主張に大きな隔たり</li>
+        <li>加藤公一レオ氏がXで「匿名誹謗中傷クズを公開処刑し、社会的に葬り去る『抹殺マニュアル』」と投稿</li>
+        <li><strong style="color:var(--orange);">総括：</strong>批判的言論に対する積極的な訴訟提起は<strong>SLAPP訴訟</strong>（批判封殺型訴訟）的性格との指摘あり</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ══════════ 8. ビットコイン・セイヴァー ══════════ -->
+  <section id="sec8">
+    <h2>8. ビットコイン・セイヴァーの検証</h2>
+
+    <div class="card">
+      <h3>会社概要</h3>
+      <dl class="kv">
+        <dt>設立</dt><dd>2025年12月</dd>
+        <dt>代表</dt><dd>岩田顕斗</dd>
+        <dt>所在地</dt><dd>福岡県福岡市早良区百道浜2丁目3番8号（親会社と同住所）</dd>
+        <dt>技術チーム</dt><dd>Ranathunga氏（HackTheBox 2017年世界1位）が中核</dd>
+        <dt>ビジネスモデル</dt><dd>着手金100万円〜 + 成功報酬40〜50%</dd>
+      </dl>
+    </div>
 
     <div class="grid-2">
       <div class="card flag-green">
-        <h3>&#x2714; 技術面のポジティブ要素</h3>
+        <h3>&#x2714; ポジティブ要素</h3>
         <ul>
-          <li>堀江貴文氏の400ETH復旧に成功（2026年3月、複数メディアで報道確認済み）</li>
-          <li>技術チーム中核のRanathunga氏はHackTheBox 2017年世界1位</li>
+          <li>堀江貴文氏の400ETH復旧に成功（複数メディアで報道確認済み）</li>
+          <li>技術チーム中核にHackTheBox世界1位のエンジニア</li>
           <li>OSCP・OSWE資格保有者が在籍</li>
-          <li>過去200件超の取引所アカウント復旧実績を主張</li>
-          <li>解決率90%超を公称</li>
-          <li>復旧不可時は着手金全額返金を保証</li>
+          <li>200件超の復旧実績を主張</li>
+          <li>復旧不可時は着手金全額返金保証</li>
+          <li>CryptoDiver（世界78カ国展開）と独占提携</li>
         </ul>
       </div>
-
       <div class="card flag-orange">
         <h3>&#x26A0; 懸念・未検証要素</h3>
         <ul>
-          <li>設立からわずか半年（2025年12月設立）の新会社</li>
+          <li>設立からわずか半年の新会社</li>
           <li>「200件超の実績」は法人設立前の個人活動を含む</li>
-          <li>成功報酬40〜50%は業界相場（10〜30%）と比べて<strong>かなり高額</strong></li>
-          <li>本業（ネット広告）と全く無関係の事業領域</li>
-          <li>解決率90%の客観的な裏付けデータが未公開</li>
-          <li>暗号資産復旧市場自体が「復旧詐欺」の温床として警察庁も警告</li>
+          <li>成功報酬40〜50%は業界相場（10〜30%）より<strong>大幅に高額</strong></li>
+          <li>解決率90%の客観的裏付けデータ未公開</li>
+          <li>暗号資産復旧市場自体が「復旧詐欺」の温床（警視庁も警告）</li>
+          <li>送客パートナーが軒並みインフルエンサー（堀江・村田・フジマナ）で、事業基盤に不安</li>
         </ul>
       </div>
     </div>
 
-    <div class="card" style="margin-top:1rem;">
+    <div class="card">
       <h3>成功報酬の業界比較</h3>
       <div class="table-wrap">
         <table>
-          <thead>
-            <tr>
-              <th>サービス</th>
-              <th class="num">成功報酬率</th>
-              <th>備考</th>
-            </tr>
-          </thead>
+          <thead><tr><th>サービス</th><th class="num">成功報酬率</th><th>備考</th></tr></thead>
           <tbody>
-            <tr>
-              <td>業界一般的な相場</td>
-              <td class="num">10〜30%</td>
-              <td>海外大手含む</td>
-            </tr>
-            <tr>
-              <td>良心的な業者</td>
-              <td class="num">1〜10%</td>
-              <td>案件規模による</td>
-            </tr>
-            <tr>
-              <td style="font-weight:700;">ビットコイン・セイヴァー</td>
-              <td class="num" style="color:var(--red); font-weight:700;">40〜50%</td>
-              <td>+着手金100万円〜</td>
-            </tr>
+            <tr><td>業界一般的な相場</td><td class="num">10〜30%</td><td>海外大手含む</td></tr>
+            <tr><td>良心的な業者</td><td class="num">1〜10%</td><td>案件規模による</td></tr>
+            <tr><td style="font-weight:700;">ビットコイン・セイヴァー</td><td class="num" style="color:var(--red); font-weight:700;">40〜50%</td><td>+着手金100万円〜</td></tr>
           </tbody>
         </table>
       </div>
     </div>
   </section>
 
-  <!-- ══════════ 5. ウルフ村田 詳細 ══════════ -->
-  <section>
-    <h2>5. ウルフ村田（村田美夏）— 問題歴の詳細</h2>
+  <!-- ══════════ 9. ウルフ村田 ══════════ -->
+  <section id="sec9">
+    <h2>9. ウルフ村田（村田美夏）— 問題歴</h2>
 
     <div class="card flag-red">
       <h3>&#x1F6A8; 経歴詐称</h3>
-      <p>「年間2億円稼ぐ東大卒の億トレーダー」として雑誌・テレビに出演。しかし借金踏み倒し裁判での銀行口座差押えにより、<strong>金融資産がわずか16,000円</strong>だったことが裁判記録で判明。雑誌インタビューでは「一日100万稼いでいるので年間2億くらい」と自ら発言しており、本人も関与した経歴の吹聴だったことが明らかに。</p>
+      <p>「年間2億円稼ぐ東大卒の億トレーダー」として雑誌・テレビに出演。借金踏み倒し裁判での銀行口座差押えにより、<strong>金融資産がわずか16,000円</strong>だったことが裁判記録で判明。雑誌インタビューでは「一日100万稼いでいるので年間2億くらい」と自ら発言。</p>
     </div>
 
     <div class="card flag-red">
       <h3>&#x2696; 裁判歴・有罪判決</h3>
       <div class="timeline">
-        <div class="timeline-item bad">
-          <div class="t-date">2011年〜2014年</div>
-          <div class="t-text">ITコンサルタント大津山訓男氏から約5,000万円を借入。「株で儲けた分を震災復興に寄付する」との約束だったが、<strong>元金返済なし・寄付もなし</strong>。</div>
-        </div>
-        <div class="timeline-item bad">
-          <div class="t-date">〜2014年（時期不明）</div>
-          <div class="t-text">ホステス時代の顧客から1,400万円、スナック客から500万円（相手は後に急死）など、<strong>合計約8,730万円</strong>の借金を複数人から踏み倒し。</div>
-        </div>
-        <div class="timeline-item bad">
-          <div class="t-date">2015年2月〜</div>
-          <div class="t-text">大津山氏が貸金返還請求訴訟を提起。裁判所は返済を命じる判決。口座差押えにより資産16,000円が判明。</div>
-        </div>
-        <div class="timeline-item bad">
-          <div class="t-date">2017年9月1日</div>
-          <div class="t-text">恩人である大津山氏をSNS上で「レ○プ魔」と誹謗中傷したことにより名誉毀損罪で有罪判決。<strong>懲役6ヶ月・執行猶予3年</strong>。法廷では反省の色なく奇行を繰り返したと報道。</div>
-        </div>
+        <div class="timeline-item bad"><div class="t-date">2011年〜2014年</div><div class="t-text">ITコンサルタント大津山訓男氏から約5,000万円を借入。「株で儲けた分を震災復興に寄付する」との約束だったが、<strong>元金返済なし・寄付もなし</strong>。</div></div>
+        <div class="timeline-item bad"><div class="t-date">〜2014年</div><div class="t-text">ホステス時代の顧客から1,400万円、スナック客から500万円など、<strong>合計約8,730万円</strong>の借金を複数人から踏み倒し。</div></div>
+        <div class="timeline-item bad"><div class="t-date">2015年2月</div><div class="t-text">大津山氏が貸金返還請求訴訟を提起。裁判所は返済を命じる判決。口座差押えにより資産16,000円が判明。</div></div>
+        <div class="timeline-item bad"><div class="t-date">2017年9月1日</div><div class="t-text">恩人である大津山氏をSNS上で誹謗中傷し名誉毀損罪で有罪判決。<strong>懲役6ヶ月・執行猶予3年</strong>。</div></div>
       </div>
     </div>
 
@@ -713,45 +639,13 @@
       <h3>&#x1F4C9; 投資煽り・嵌め込み疑惑の歴史</h3>
       <div class="table-wrap">
         <table>
-          <thead>
-            <tr>
-              <th>時期</th>
-              <th>銘柄</th>
-              <th>内容</th>
-              <th>結果</th>
-            </tr>
-          </thead>
+          <thead><tr><th>時期</th><th>銘柄</th><th>内容</th><th>結果</th></tr></thead>
           <tbody>
-            <tr>
-              <td>2017年6〜7月</td>
-              <td><strong>アンジェス（4563）</strong></td>
-              <td>「1000円までは保証する」「50万株以上買った」と約1ヶ月間買い煽り</td>
-              <td class="negative">800円台→529円に暴落。フォロワー多数が損失</td>
-            </tr>
-            <tr>
-              <td>2018年</td>
-              <td><strong>ニチダイ（6467）</strong></td>
-              <td>仕手筋「トンピン」と共に買い煽り。株価下落中に「明日まで辛抱すれば」と保持を推奨</td>
-              <td class="negative">急落。嵌め込み疑惑</td>
-            </tr>
-            <tr>
-              <td>2018年</td>
-              <td><strong>燦キャピタル（2134）</strong></td>
-              <td>買い煽り投稿</td>
-              <td class="negative">フォロワーが大損との報告多数</td>
-            </tr>
-            <tr>
-              <td>各時期</td>
-              <td>GFA、fonfan、杉浦倉庫、ピクセル等</td>
-              <td>「もうすぐ上がる」等のツイートで買いを煽り</td>
-              <td class="negative">いわゆる「イナゴタワー」形成→崩壊を繰り返し</td>
-            </tr>
-            <tr>
-              <td>時期不明</td>
-              <td><strong>Nuts（上場廃止）</strong></td>
-              <td>新人投資家に煽るだけでなく「損切りするな」と指導</td>
-              <td class="negative">上場廃止。投資家は全損</td>
-            </tr>
+            <tr><td>2017年</td><td><strong>アンジェス</strong></td><td>「1000円までは保証する」と約1ヶ月間買い煽り</td><td class="negative">800円台→529円に暴落</td></tr>
+            <tr><td>2018年</td><td><strong>ニチダイ</strong></td><td>仕手筋「トンピン」と共に買い煽り</td><td class="negative">急落。嵌め込み疑惑</td></tr>
+            <tr><td>2018年</td><td><strong>燦キャピタル</strong></td><td>買い煽り投稿</td><td class="negative">フォロワーが大損</td></tr>
+            <tr><td>各時期</td><td>GFA、fonfan等</td><td>「もうすぐ上がる」と煽り</td><td class="negative">イナゴタワー形成→崩壊</td></tr>
+            <tr><td>不明</td><td><strong>Nuts</strong></td><td>「損切りするな」と指導</td><td class="negative">上場廃止。全損</td></tr>
           </tbody>
         </table>
       </div>
@@ -761,148 +655,98 @@
       <h3>&#x26A0; 関連企業のトラブル</h3>
       <ul>
         <li>セミナー運営会社「合同会社ゲンキ」の社長が<strong>2億8,000万円の脱税で逮捕</strong></li>
-        <li>講師を務める「THEウルフセカンド」の運営企業・株式会社スタクロが<strong>詐欺として裁判沙汰</strong></li>
+        <li>「THEウルフセカンド」の運営・株式会社スタクロが<strong>詐欺として裁判沙汰</strong></li>
         <li>セミナー参加者から「騙された」という声が多数報告</li>
       </ul>
     </div>
   </section>
 
-  <!-- ══════════ 6. IR手法の分析 ══════════ -->
-  <section>
-    <h2>6. IR（適時開示）手法の分析</h2>
-
-    <div class="card flag-yellow">
-      <h3>&#x1F4E2; 話題性重視のIR発信パターン</h3>
-      <div class="timeline">
-        <div class="timeline-item">
-          <div class="t-date">2025年12月</div>
-          <div class="t-text">ビットコイン・セイヴァー設立を発表 — 「60兆円市場」を強調</div>
-        </div>
-        <div class="timeline-item">
-          <div class="t-date">2026年3月24日</div>
-          <div class="t-text"><strong>堀江貴文氏</strong>のETH復旧成功を発表 → ストップ高</div>
-        </div>
-        <div class="timeline-item">
-          <div class="t-date">2026年5月1日</div>
-          <div class="t-text">ADWAYS CHINA買収完了、中国向けクロスボーダーEC支援開始</div>
-        </div>
-        <div class="timeline-item bad">
-          <div class="t-date">2026年5月7日</div>
-          <div class="t-text"><strong>ウルフ村田</strong>との業務提携を発表 — 「最強タッグ」「60兆円市場を独占」「🚀🚀」</div>
-        </div>
-      </div>
-      <p style="margin-top:1rem; font-size:0.85rem; color:var(--text-muted);">
-        <strong style="color:var(--yellow);">パターンの特徴：</strong>有名人の名前を次々と出して材料を作る手法。小型グロース株でよく見られる「IR芸」に類似。適時開示の文面にロケット絵文字やビックリマークを多用するなど、通常の上場企業のIRとしては異例のトーン。
-      </p>
-    </div>
-
-    <div class="card">
-      <h3>「60兆円市場を独占」の検証</h3>
-      <div class="grid-2">
-        <div>
-          <p style="font-size:0.85rem; color:var(--text-muted);"><strong style="color:var(--text);">主張：</strong>世界で約60兆円の暗号資産がアクセス不能であり、その市場を「独占」する</p>
-        </div>
-        <div>
-          <p style="font-size:0.85rem; color:var(--text-muted);"><strong style="color:var(--red);">実態：</strong></p>
-          <ul style="font-size:0.85rem;">
-            <li>60兆円は推定値であり、復旧可能な案件はごく一部</li>
-            <li>海外にも同種のサービスは多数存在し「独占」は不可能</li>
-            <li>秘密鍵を完全に紛失した場合、原理的に復旧は不可能</li>
-            <li>暗号資産の価格変動で「市場規模」も大きく変動</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ══════════ 7. レッドフラグ ══════════ -->
-  <section>
-    <h2>7. レッドフラグ一覧</h2>
+  <!-- ══════════ 10. レッドフラグ ══════════ -->
+  <section id="sec10">
+    <h2>10. レッドフラグ一覧</h2>
 
     <div class="card flag-red">
       <h3>&#x1F534; 致命的リスク</h3>
       <ul>
-        <li><strong>提携相手の信頼性：</strong>有罪判決（名誉毀損）・経歴詐称（資産16,000円）・8,730万円の借金踏み倒し歴がある人物と上場企業がIRで「最強タッグ」と発表</li>
-        <li><strong>投資煽りの常習者：</strong>ウルフ村田氏はアンジェス・ニチダイ等で繰り返し買い煽りを行い、フォロワーに大損を負わせた実績がある</li>
-        <li><strong>ガバナンスの欠如：</strong>このような人物との提携を取締役会で承認したこと自体が、企業統治上の重大な問題</li>
+        <li><strong>提携相手の信頼性：</strong>有罪判決・経歴詐称・借金踏み倒し・投資煽りの常習者と「最強タッグ」とIRで発表</li>
+        <li><strong>ガバナンスの機能不全：</strong>社外取締役が全員創業者の前職人脈。批判者への訴訟提起を繰り返す。敗訴を開示しない</li>
+        <li><strong>IR手法：</strong>年100件超の煽り的IR。上場企業として異例の絵文字・煽り表現。著名人の名前を材料に利用</li>
+        <li><strong>財務体質：</strong>営業CF2期連続マイナス。利益剰余金マイナス転換。借入と希薄化で資金繰り維持</li>
       </ul>
     </div>
 
     <div class="card flag-orange">
       <h3>&#x1F7E0; 重大な懸念</h3>
       <ul>
-        <li><strong>本業との乖離：</strong>D2Cネット広告→暗号資産復旧→投資インフルエンサーとの提携、という事業展開に一貫性がない</li>
-        <li><strong>割高なバリュエーション：</strong>PER約2,300〜2,900倍。純利益予想わずか200万円で時価総額50億円超</li>
-        <li><strong>IRの煽り的文体：</strong>「最強タッグ」「独占」「🚀🚀」など、上場企業の適時開示としては不適切なトーン</li>
-        <li><strong>成功報酬の高さ：</strong>40〜50%は業界一般（10〜30%）を大幅に上回る</li>
+        <li><strong>事業の一貫性欠如：</strong>D2C広告→暗号資産復旧→暗号資産決済→NFT→GPU→AI…と脈絡のない多角化</li>
+        <li><strong>M&Aの失敗実績：</strong>のれん減損計上、買収子会社が行政処分。「買って伸ばす」実績が乏しい</li>
+        <li><strong>バリュエーション：</strong>PER 2,000〜2,900倍。純利益予想わずか200万円で時価総額50億円超</li>
+        <li><strong>成功報酬40〜50%：</strong>業界相場の2〜5倍の水準</li>
+        <li><strong>アナリストカバレッジ：</strong>ゼロ。機関投資家の評価を受けていない</li>
       </ul>
     </div>
 
     <div class="card flag-yellow">
       <h3>&#x1F7E1; 注意事項</h3>
       <ul>
-        <li><strong>暗号資産復旧市場自体のリスク：</strong>「復旧詐欺」が横行する業界であり、警視庁も注意喚起を実施</li>
-        <li><strong>小型グロース株の特性：</strong>時価総額50億円程度の小型株は材料で株価が大きく動きやすく、仕手化リスクがある</li>
-        <li><strong>新規事業の不確実性：</strong>ビットコイン・セイヴァーは設立半年の実績不足の新会社</li>
+        <li><strong>マネーゲーム銘柄：</strong>上場来安値234円→高値3,400円（14.5倍）のボラティリティ</li>
+        <li><strong>創業者支配：</strong>62%の議決権で少数株主の利益が毀損されるリスク</li>
+        <li><strong>暗号資産復旧市場：</strong>「復旧詐欺」が横行する業界（警視庁も注意喚起）</li>
+        <li><strong>新株予約権：</strong>頻繁な行使による希薄化が進行中</li>
       </ul>
     </div>
   </section>
 
   <hr class="divider">
 
-  <!-- ══════════ 8. 総合判断 ══════════ -->
-  <section>
-    <h2>8. 総合判断</h2>
+  <!-- ══════════ 11. 総合判断 ══════════ -->
+  <section id="sec11">
+    <h2>11. 総合判断</h2>
 
     <div class="summary-box">
       <h3>この業務提携は「大丈夫」か？</h3>
 
       <div class="point">
         <div class="icon icon-red">1</div>
-        <div>
-          <strong style="color:var(--red);">ウルフ村田氏は信頼できるビジネスパートナーではない</strong>
-          <p style="font-size:0.85rem; color:var(--text-muted); margin-top:0.2rem;">経歴詐称・有罪判決・借金踏み倒し・投資煽りの常習という、4重の問題を抱えた人物。上場企業が提携相手として選ぶべき人物ではありません。</p>
-        </div>
+        <div><strong style="color:var(--red);">企業自体に構造的な問題がある</strong>
+        <p style="font-size:0.85rem; color:var(--text-muted); margin-top:0.2rem;">4期連続赤字、営業CFマイナス、利益剰余金マイナス転換、のれん減損、子会社の行政処分。本業のD2C広告が成長しないなか、暗号資産関連のIRで株価を維持しようとしている構造。</p></div>
       </div>
 
       <div class="point">
         <div class="icon icon-red">2</div>
-        <div>
-          <strong style="color:var(--red);">株価対策としてのIRの可能性が高い</strong>
-          <p style="font-size:0.85rem; color:var(--text-muted); margin-top:0.2rem;">堀江貴文→ウルフ村田と有名人の名前を次々出す手法は、小型株の「IR芸」の典型パターン。事業実態よりも株価材料としての側面が強いと考えられます。</p>
-        </div>
+        <div><strong style="color:var(--red);">ガバナンスが機能していない</strong>
+        <p style="font-size:0.85rem; color:var(--text-muted); margin-top:0.2rem;">創業者が議決権62%を保持し完全支配。社外取締役は全員が創業者の前職人脈。批判者への訴訟提起（→敗訴を非開示）、「抹殺マニュアル」などの暴言投稿。このような企業統治のもとで問題人物との提携が承認されている。</p></div>
       </div>
 
       <div class="point">
-        <div class="icon icon-orange">3</div>
-        <div>
-          <strong style="color:var(--orange);">技術力自体は全否定できないが、ビジネスモデルに疑問</strong>
-          <p style="font-size:0.85rem; color:var(--text-muted); margin-top:0.2rem;">堀江氏のETH復旧実績は事実である可能性が高い。しかし成功報酬40〜50%は高額であり、「60兆円市場の独占」は誇大広告。持続的な収益源となるかは極めて不透明。</p>
-        </div>
+        <div class="icon icon-red">3</div>
+        <div><strong style="color:var(--red);">ウルフ村田氏は信頼できるパートナーではない</strong>
+        <p style="font-size:0.85rem; color:var(--text-muted); margin-top:0.2rem;">経歴詐称・有罪判決・借金踏み倒し・投資煽りの常習という4重の問題。上場企業が提携相手に選ぶべき人物ではない。</p></div>
       </div>
 
       <div class="point">
         <div class="icon icon-orange">4</div>
-        <div>
-          <strong style="color:var(--orange);">企業ガバナンスへの深刻な懸念</strong>
-          <p style="font-size:0.85rem; color:var(--text-muted); margin-top:0.2rem;">ネット広告→暗号資産復旧→投資インフルエンサーとの提携という事業展開の一貫性のなさ、煽り的IR文体、問題人物との提携承認は、経営陣の判断力を疑わせます。</p>
-        </div>
+        <div><strong style="color:var(--orange);">IR手法が「材料作り」に特化している</strong>
+        <p style="font-size:0.85rem; color:var(--text-muted); margin-top:0.2rem;">年100件超のIR、著名人の名前の連続使用、煽り的表現、「60兆円市場の独占」。事業の実質よりも株価材料としてのIR発信に注力している。アナリストカバレッジはゼロ。</p></div>
       </div>
 
       <div class="point">
-        <div class="icon icon-yellow">5</div>
-        <div>
-          <strong style="color:var(--yellow);">投資判断としては極めて慎重であるべき</strong>
-          <p style="font-size:0.85rem; color:var(--text-muted); margin-top:0.2rem;">PER 2,000倍超、純利益予想200万円、IPO価格から35%以上下落。ファンダメンタルズでの投資判断は困難。このIRに反応して購入することは、過去のウルフ村田銘柄で損失を被った投資家と同じ構造に陥るリスクがあります。</p>
-        </div>
+        <div class="icon icon-orange">5</div>
+        <div><strong style="color:var(--orange);">技術力には一定の裏付けがあるが、ビジネスモデルに疑問</strong>
+        <p style="font-size:0.85rem; color:var(--text-muted); margin-top:0.2rem;">堀江氏のETH復旧は事実と見られる。しかし成功報酬40〜50%は業界相場の数倍。復旧市場の「60兆円独占」は誇大広告。持続的収益源となるかは極めて不透明。</p></div>
+      </div>
+
+      <div class="point">
+        <div class="icon icon-yellow">6</div>
+        <div><strong style="color:var(--yellow);">投資判断としては極めて慎重であるべき</strong>
+        <p style="font-size:0.85rem; color:var(--text-muted); margin-top:0.2rem;">PER 2,000倍超、純利益予想200万円でも達成できるか不透明。上場来安値234円→高値3,400円の異常なボラティリティ。このIRに反応して購入することは、過去のウルフ村田銘柄で大損したフォロワーと同じ構造に陥るリスク。</p></div>
       </div>
     </div>
 
     <div class="card" style="text-align:center;">
       <p style="font-size:0.9rem; color:var(--text-muted);">
-        <strong style="color:var(--text);">結論：</strong>ビットコイン・セイヴァーの技術力には一定の裏付けがあるため、暗号資産復旧サービス自体が詐欺とは断言できません。<br>
-        しかし、<strong style="color:var(--red);">ウルフ村田氏との提携は投資家向けの話題作り（株価材料）の意味合いが極めて強い</strong>と判断されます。<br>
-        この銘柄への投資や、関連する暗号資産復旧サービスの利用には<strong>十分な注意</strong>が必要です。
+        <strong style="color:var(--text);">結論：</strong>この業務提携は、<strong style="color:var(--red);">構造的にガバナンスに問題がある企業</strong>が、<strong style="color:var(--red);">深刻な問題歴を持つインフルエンサー</strong>と、<strong style="color:var(--orange);">株価材料としてのIR</strong>を目的に行ったものと判断されます。<br><br>
+        暗号資産復旧サービス自体は詐欺とは断言できませんが、この企業・この銘柄への投資には<strong>極めて高いリスク</strong>が伴います。
       </p>
     </div>
   </section>
@@ -911,31 +755,50 @@
 
   <!-- ══════════ SOURCES ══════════ -->
   <div class="sources">
-    <h3>出典・参考資料</h3>
+    <h3>出典・参考資料（全35件）</h3>
     <ol>
-      <li><a href="https://prtimes.jp/main/html/rd/p/000000430.000073846.html" target="_blank" rel="noopener">売れるネット広告社グループ プレスリリース（PR TIMES / 2026年5月7日）</a></li>
-      <li><a href="https://coinotaku.com/news/articles/247592" target="_blank" rel="noopener">売れるネット広告社、仮想通貨復旧でウルフ村田氏と提携（CoinOtaku）</a></li>
+      <li><a href="https://prtimes.jp/main/html/rd/p/000000430.000073846.html" target="_blank" rel="noopener">売れるネット広告社 × ウルフ村田 提携プレスリリース（PR TIMES）</a></li>
+      <li><a href="https://coinotaku.com/news/articles/247592" target="_blank" rel="noopener">仮想通貨復旧でウルフ村田氏と提携（CoinOtaku）</a></li>
       <li><a href="https://btc-savior.co.jp/" target="_blank" rel="noopener">ビットコイン・セイヴァー公式サイト</a></li>
       <li><a href="https://coinpost.jp/?p=696540" target="_blank" rel="noopener">堀江貴文氏の400ETH復旧成功（CoinPost）</a></li>
+      <li><a href="https://prtimes.jp/main/html/rd/p/000000378.000073846.html" target="_blank" rel="noopener">新代表取締役社長CEO就任のお知らせ（PR TIMES）</a></li>
+      <li><a href="https://irbank.net/E36421/officer" target="_blank" rel="noopener">役員の状況（IRBANK）</a></li>
+      <li><a href="https://irbank.net/E36421/results" target="_blank" rel="noopener">決算まとめ（IRBANK）</a></li>
+      <li><a href="https://irbank.net/E36421/cf" target="_blank" rel="noopener">キャッシュフロー推移（IRBANK）</a></li>
+      <li><a href="https://suan.tokyo/urel_illegal_1st/" target="_blank" rel="noopener">Suan — 売れるネット広告社による民事訴訟について</a></li>
+      <li><a href="https://kabumatome.doorblog.jp/archives/66028816.html" target="_blank" rel="noopener">誹謗中傷訴訟で地裁と高裁で敗訴（市況かぶ全力2階建）</a></li>
+      <li><a href="https://news.yahoo.co.jp/articles/e86952b3711a50c9851b6273ba7082a295aab368" target="_blank" rel="noopener">FRIDAY — 売れるネット広告社とウェブメディアの法廷闘争</a></li>
+      <li><a href="https://www.caa.go.jp/notice/entry/037336/" target="_blank" rel="noopener">消費者庁 — オルリンクス製薬に対する行政処分</a></li>
+      <li><a href="https://prtimes.jp/main/html/rd/p/000000345.000073846.html" target="_blank" rel="noopener">中期成長戦略 Ureru100（PR TIMES）</a></li>
+      <li><a href="https://maonline.jp/news/20231213j" target="_blank" rel="noopener">グルプス子会社化（M&A Online）</a></li>
+      <li><a href="https://maonline.jp/news/20240711a" target="_blank" rel="noopener">JCNT子会社化（M&A Online）</a></li>
+      <li><a href="https://prtimes.jp/main/html/rd/p/000000395.000073846.html" target="_blank" rel="noopener">CryptoDiver戦略業務提携（PR TIMES）</a></li>
+      <li><a href="https://finance.yahoo.co.jp/quote/9235.T" target="_blank" rel="noopener">Yahoo!ファイナンス 9235 株価情報</a></li>
+      <li><a href="https://finance.yahoo.co.jp/quote/9235.T/forum" target="_blank" rel="noopener">Yahoo!ファイナンス 掲示板</a></li>
+      <li><a href="https://irbank.net/9235/ir" target="_blank" rel="noopener">IR情報一覧（IRBANK）</a></li>
       <li><a href="https://kabuhikaku.com/article/2777/" target="_blank" rel="noopener">ウルフ村田は詐欺師？経歴詐称や事件を紹介（株比較）</a></li>
       <li><a href="https://ifs-assessment.jimdofree.com/mika-murata/" target="_blank" rel="noopener">ウルフ村田のアンジェス事件と裁判で判明した経歴詐称の真相</a></li>
-      <li><a href="https://kabu-uwasa.com/article/409/" target="_blank" rel="noopener">ウルフ村田は"おかしい点"が多い — アンジェス事件や詐欺のまとめ</a></li>
+      <li><a href="https://kabu-uwasa.com/article/409/" target="_blank" rel="noopener">ウルフ村田は"おかしい点"が多い（株の噂）</a></li>
       <li><a href="https://kabu-kenshou.com/analyst/wolf-murata-6467/" target="_blank" rel="noopener">ウルフ村田が推奨のニチダイで大損害（株検証）</a></li>
       <li><a href="https://moneytopics-truth.com/the-wolf-2/" target="_blank" rel="noopener">ウルフ村田の前科？差し押さえの実態と裁判の経緯</a></li>
       <li><a href="https://kabu-sagi.com/tag/%E3%82%A6%E3%83%AB%E3%83%95%E6%9D%91%E7%94%B0/" target="_blank" rel="noopener">ウルフ村田（投資詐欺緊急ホットライン）</a></li>
-      <li><a href="https://access-journal.jp/53783" target="_blank" rel="noopener">上場廃止の「Nuts」で煽るだけでなく損切りさえするなと指導（アクセスジャーナル）</a></li>
-      <li><a href="https://finance.yahoo.co.jp/quote/9235.T" target="_blank" rel="noopener">Yahoo!ファイナンス 9235 株価情報</a></li>
-      <li><a href="https://irbank.net/9235" target="_blank" rel="noopener">IRBANK 売れるネット広告社グループ</a></li>
+      <li><a href="https://access-journal.jp/53783" target="_blank" rel="noopener">上場廃止の「Nuts」で損切りするなと指導（アクセスジャーナル）</a></li>
       <li><a href="https://www.keishicho.metro.tokyo.lg.jp/sodan/nettrouble/jirei/cryptocurrency_fraud.html" target="_blank" rel="noopener">暗号資産の投資詐欺に注意（警視庁）</a></li>
       <li><a href="https://www.sagi110.com/sns-sagi-ads/crypto-recovery-scam" target="_blank" rel="noopener">仮想通貨復旧詐欺広告に注意（詐欺被害110）</a></li>
+      <li><a href="https://www.jpx.co.jp/listing/stocks/new/jr4eth0000002eit-att/10UreruNetAdvertising-1s.pdf" target="_blank" rel="noopener">新規上場申請のための有価証券報告書（JPX）</a></li>
+      <li><a href="https://kabutan.jp/news/marketnews/?b=n202312200534" target="_blank" rel="noopener">オルリンクス子会社化でストップ高（株探）</a></li>
+      <li><a href="https://note.yakan-hiko.com/n/mVOw0V3WLv" target="_blank" rel="noopener">山本一郎メルマガ — 売れるネット広告社の評価</a></li>
+      <li><a href="https://x.com/leokoichikato/status/2030943305232793863" target="_blank" rel="noopener">加藤公一レオ「抹殺マニュアル」X投稿</a></li>
+      <li><a href="https://jinacoin.ne.jp/ureru-net-20260316/" target="_blank" rel="noopener">GANECCI暗号資産決済参入（JinaCoin）</a></li>
+      <li><a href="https://holistic-r.org/report/9235/" target="_blank" rel="noopener">証券リサーチセンター IPOレポート</a></li>
+      <li><a href="https://group.ureru.co.jp/ir" target="_blank" rel="noopener">売れるネット広告社グループ 公式IR</a></li>
     </ol>
   </div>
 
   <p class="note">
-    ※ 本レポートは公開情報に基づく調査結果であり、投資助言を目的としたものではありません。情報の正確性には最善を尽くしていますが、保証するものではありません。投資判断は自己責任でお願いいたします。
+    ※ 本レポートは公開情報に基づく調査結果であり、投資助言を目的としたものではありません。情報の正確性には最善を尽くしていますが、保証するものではありません。投資判断は自己責任でお願いいたします。調査日：2026年5月24日
   </p>
 
 </div>
-
 </body>
 </html>
