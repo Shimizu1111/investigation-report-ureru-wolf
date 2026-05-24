@@ -37,18 +37,18 @@
     .hero {
       background: linear-gradient(135deg, #1e293b 0%, #0f172a 50%, #1a1a2e 100%);
       border-bottom: 1px solid var(--border);
-      padding: 3rem 2rem 2.5rem;
+      padding: 3rem 1.2rem 2.5rem;
       text-align: center;
     }
     .hero h1 {
-      font-size: 1.8rem;
+      font-size: clamp(1.2rem, 5vw, 1.8rem);
       font-weight: 800;
       letter-spacing: 0.02em;
       margin-bottom: 0.5rem;
     }
     .hero .subtitle {
       color: var(--text-muted);
-      font-size: 0.95rem;
+      font-size: clamp(0.78rem, 2.5vw, 0.95rem);
     }
     .hero .date {
       display: inline-block;
@@ -64,7 +64,7 @@
     .container {
       max-width: 960px;
       margin: 0 auto;
-      padding: 2rem 1.5rem 4rem;
+      padding: 2rem 1rem 4rem;
     }
 
     /* ── Verdict Banner ── */
@@ -72,7 +72,7 @@
       background: linear-gradient(135deg, rgba(248,113,113,0.12) 0%, rgba(251,146,60,0.08) 100%);
       border: 1px solid rgba(248,113,113,0.3);
       border-radius: 12px;
-      padding: 1.5rem 2rem;
+      padding: 1.2rem 1rem;
       margin-bottom: 2.5rem;
       text-align: center;
     }
@@ -84,7 +84,7 @@
       margin-bottom: 0.3rem;
     }
     .verdict .rating {
-      font-size: 1.6rem;
+      font-size: clamp(1.1rem, 4vw, 1.6rem);
       font-weight: 800;
       color: var(--red);
       margin-bottom: 0.5rem;
@@ -106,7 +106,7 @@
       margin-bottom: 2.5rem;
     }
     section > h2 {
-      font-size: 1.25rem;
+      font-size: clamp(1.05rem, 3.5vw, 1.25rem);
       font-weight: 700;
       color: var(--accent);
       border-left: 3px solid var(--accent);
@@ -119,19 +119,20 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 1.5rem;
+      padding: 1.2rem 1rem;
       margin-bottom: 1rem;
     }
     .card h3 {
-      font-size: 1rem;
+      font-size: clamp(0.9rem, 3vw, 1rem);
       font-weight: 700;
       margin-bottom: 0.8rem;
       display: flex;
       align-items: center;
       gap: 0.5rem;
+      flex-wrap: wrap;
     }
     .card p, .card li {
-      font-size: 0.9rem;
+      font-size: clamp(0.82rem, 2.5vw, 0.9rem);
       color: var(--text-muted);
     }
     .card ul {
@@ -179,19 +180,19 @@
     table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 0.85rem;
+      font-size: clamp(0.72rem, 2.2vw, 0.85rem);
     }
     th {
       background: var(--surface2);
       color: var(--accent);
       font-weight: 600;
       text-align: left;
-      padding: 0.6rem 0.8rem;
+      padding: 0.5rem 0.5rem;
       border-bottom: 1px solid var(--border);
       white-space: nowrap;
     }
     td {
-      padding: 0.6rem 0.8rem;
+      padding: 0.5rem 0.5rem;
       border-bottom: 1px solid rgba(71, 85, 105, 0.4);
       color: var(--text-muted);
     }
@@ -305,7 +306,7 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 1.5rem;
+      padding: 1.2rem 1rem;
     }
     .sources h3 {
       font-size: 0.9rem;
@@ -313,12 +314,13 @@
       margin-bottom: 0.8rem;
     }
     .sources ol {
-      padding-left: 1.5rem;
+      padding-left: 1.2rem;
     }
     .sources li {
-      font-size: 0.8rem;
+      font-size: clamp(0.72rem, 2.2vw, 0.8rem);
       color: var(--text-muted);
-      margin-bottom: 0.4rem;
+      margin-bottom: 0.5rem;
+      line-height: 1.5;
     }
     .sources a {
       color: var(--accent);
@@ -332,19 +334,19 @@
       background: linear-gradient(135deg, var(--surface) 0%, rgba(30, 41, 59, 0.8) 100%);
       border: 1px solid var(--accent);
       border-radius: 12px;
-      padding: 2rem;
+      padding: 1.2rem 1rem;
       margin-bottom: 2rem;
     }
     .summary-box h3 {
       color: var(--accent);
-      font-size: 1.1rem;
+      font-size: clamp(1rem, 3vw, 1.1rem);
       margin-bottom: 1rem;
     }
     .summary-box .point {
       display: flex;
-      gap: 0.8rem;
-      margin-bottom: 0.8rem;
-      font-size: 0.9rem;
+      gap: 0.6rem;
+      margin-bottom: 1rem;
+      font-size: clamp(0.82rem, 2.5vw, 0.9rem);
     }
     .summary-box .point .icon {
       flex-shrink: 0;
@@ -356,6 +358,7 @@
       justify-content: center;
       font-size: 0.75rem;
       font-weight: 700;
+      margin-top: 0.1rem;
     }
     .icon-red { background: rgba(248,113,113,0.2); color: var(--red); }
     .icon-orange { background: rgba(251,146,60,0.2); color: var(--orange); }
@@ -364,9 +367,9 @@
     /* ── KV pairs ── */
     .kv {
       display: grid;
-      grid-template-columns: 140px 1fr;
-      gap: 0.3rem 1rem;
-      font-size: 0.88rem;
+      grid-template-columns: 110px 1fr;
+      gap: 0.3rem 0.8rem;
+      font-size: clamp(0.8rem, 2.5vw, 0.88rem);
     }
     .kv dt {
       color: var(--text-muted);
@@ -374,9 +377,13 @@
     }
     .kv dd {
       color: var(--text);
+      word-break: break-word;
     }
     @media (max-width: 480px) {
-      .kv { grid-template-columns: 1fr; }
+      .kv {
+        grid-template-columns: 100px 1fr;
+        gap: 0.2rem 0.6rem;
+      }
     }
 
     .divider {
@@ -390,6 +397,41 @@
       color: var(--text-muted);
       font-style: italic;
       margin-top: 1rem;
+    }
+
+    /* ── Mobile ── */
+    @media (max-width: 480px) {
+      .hero { padding: 2rem 1rem 1.8rem; }
+      .container { padding: 1.5rem 0.8rem 3rem; }
+      .verdict { padding: 1rem 0.8rem; }
+      .verdict p { font-size: 0.82rem; }
+      .card { padding: 1rem 0.8rem; border-radius: 8px; }
+      .card ul li { padding-left: 1rem; font-size: 0.82rem; }
+      .timeline { padding-left: 1.4rem; }
+      .timeline-item .t-text { font-size: 0.82rem; }
+      .timeline-item::before { left: -1.2rem; width: 8px; height: 8px; }
+      .summary-box { padding: 1rem 0.8rem; }
+      .grid-2 { gap: 0.8rem; }
+      .table-wrap { -webkit-overflow-scrolling: touch; }
+      td, th { padding: 0.4rem; }
+      .sources { padding: 1rem 0.8rem; }
+      .note { font-size: 0.72rem; }
+      .badge { font-size: 0.65rem; }
+    }
+
+    /* ── Tablet ── */
+    @media (min-width: 481px) and (max-width: 768px) {
+      .hero { padding: 2.5rem 1.5rem 2rem; }
+      .container { padding: 1.8rem 1.2rem 3.5rem; }
+    }
+
+    /* ── Touch-friendly tap targets ── */
+    @media (pointer: coarse) {
+      .sources a {
+        display: inline-block;
+        padding: 0.2rem 0;
+      }
+      td, th { padding: 0.6rem 0.5rem; }
     }
 
     /* Print */
